@@ -8,19 +8,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      background: #000;
+      color: #fff;
       height: 100vh;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .slide-container {
-      flex: 1;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .slide {
       display: none;
@@ -34,87 +25,105 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.75);
+      display: block;
     }
-    .caption {
+    .overlay-text {
       position: absolute;
-      bottom: 60px;
-      left: 60px;
-      max-width: 750px;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(8px);
-      padding: 24px 32px;
-      border-radius: 12px;
-      border-left: 4px solid #38bdf8;
-    }
-    .caption h1 { font-size: 2.2rem; margin-bottom: 8px; color: #38bdf8; }
-    .caption p { font-size: 1.25rem; line-height: 1.5; color: #e2e8f0; }
-    .controls {
-      position: fixed;
-      bottom: 24px;
-      right: 32px;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.25) 35%, transparent 65%);
       display: flex;
-      gap: 12px;
-      z-index: 10;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px 64px;
     }
-    button {
-      background: rgba(255, 255, 255, 0.15);
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 10px 18px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1rem;
-      backdrop-filter: blur(4px);
+    .overlay-text h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
-    button:hover { background: rgba(56, 189, 248, 0.4); }
+    .overlay-text p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      line-height: 1.4;
+      color: #f1f5f9;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
     .counter {
       position: fixed;
       top: 24px;
       right: 32px;
       font-size: 1rem;
-      background: rgba(15, 23, 42, 0.6);
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.45);
       padding: 6px 14px;
       border-radius: 20px;
+      z-index: 10;
     }
-    @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
+    .controls {
+      position: fixed;
+      bottom: 44px;
+      right: 48px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    button {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+    button:hover { background: rgba(255, 255, 255, 0.35); }
+    @keyframes fade { from { opacity: 0.5; } to { opacity: 1; } }
   </style>
 </head>
 <body>
 
-  <div class="counter" id="counter">1 / 4</div>
+  <div class="counter" id="counter">1 / 5</div>
 
-  <div class="slide-container">
-    <div class="slide active">
-      <img src="images/1-clouds.jpg" alt="Тасуа">
-      <div class="caption">
-        <h1>Гора Тасуа — «Рай облаков»</h1>
-        <p>Провинция Шонла • Высота ~2800 м над уровнем моря</p>
-      </div>
+  <div class="slide active">
+    <img src="images/1-clouds.jpg" alt="Море облаков в Тасуа">
+    <div class="overlay-text">
+      <h1>Гора Тасуа — «Рай облаков»</h1>
+      <p>Провинция Шонла • Высота ~2800 м над уровнем моря</p>
     </div>
+  </div>
 
-    <div class="slide">
-      <img src="images/2-spine.jpg" alt="Хребет динозавра">
-      <div class="caption">
-        <h1>Климат и пейзажи</h1>
-        <p>Узкая горная тропа «Хребет динозавра» и утреннее море облаков</p>
-      </div>
+  <div class="slide">
+    <img src="images/2-spine.jpg" alt="Хребет динозавра">
+    <div class="overlay-text">
+      <h1>«Хребет динозавра»</h1>
+      <p>Узкая горная тропа среди утреннего моря облаков</p>
     </div>
+  </div>
 
-    <div class="slide">
-      <img src="images/3-moss.jpg" alt="Древний лес">
-      <div class="caption">
-        <h1>Экотуризм и дикая природа</h1>
-        <p>Треккинг через сказочный древний лес, покрытый зелёным мхом</p>
-      </div>
+  <div class="slide">
+    <img src="images/3-moss.jpg" alt="Древний мшистый лес">
+    <div class="overlay-text">
+      <h1>Экотуризм и дикая природа</h1>
+      <p>Треккинг через сказочный древний лес, покрытый зелёным мхом</p>
     </div>
+  </div>
 
-    <div class="slide">
-      <img src="images/4-tea.jpg" alt="Чай Шан Тует">
-      <div class="caption">
-        <h1>Культура народа хмонг</h1>
-        <p>Глинобитные дома и древний высокогорный чай Шан Тует</p>
-      </div>
+  <div class="slide">
+    <img src="images/4-terraces.jpg" alt="Террасные поля">
+    <div class="overlay-text">
+      <h1>Горные пейзажи Северо-Запада</h1>
+      <p>Живописные террасные поля на склонах гор</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="images/5-tea.jpg" alt="Чай Шан Тует">
+    <div class="overlay-text">
+      <h1>Культура народа хмонг</h1>
+      <p>Глинобитные дома и древний высокогорный чай Шан Тует</p>
     </div>
   </div>
 
