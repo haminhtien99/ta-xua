@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гора Тасуа — Вьетнам</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-container {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      animation: fade 0.4s ease;
+    }
+    .slide.active { display: block; }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75);
+    }
+    .caption {
+      position: absolute;
+      bottom: 60px;
+      left: 60px;
+      max-width: 750px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      padding: 24px 32px;
+      border-radius: 12px;
+      border-left: 4px solid #38bdf8;
+    }
+    .caption h1 { font-size: 2.2rem; margin-bottom: 8px; color: #38bdf8; }
+    .caption p { font-size: 1.25rem; line-height: 1.5; color: #e2e8f0; }
+    .controls {
+      position: fixed;
+      bottom: 24px;
+      right: 32px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+    button {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      backdrop-filter: blur(4px);
+    }
+    button:hover { background: rgba(56, 189, 248, 0.4); }
+    .counter {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      font-size: 1rem;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <div class="counter" id="counter">1 / 4</div>
+
+  <div class="slide-container">
+    <div class="slide active">
+      <img src="images/1-clouds.jpg" alt="Тасуа">
+      <div class="caption">
+        <h1>Гора Тасуа — «Рай облаков»</h1>
+        <p>Провинция Шонла • Высота ~2800 м над уровнем моря</p>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="images/2-spine.jpg" alt="Хребет динозавра">
+      <div class="caption">
+        <h1>Климат и пейзажи</h1>
+        <p>Узкая горная тропа «Хребет динозавра» и утреннее море облаков</p>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="images/3-moss.jpg" alt="Древний лес">
+      <div class="caption">
+        <h1>Экотуризм и дикая природа</h1>
+        <p>Треккинг через сказочный древний лес, покрытый зелёным мхом</p>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="images/4-tea.jpg" alt="Чай Шан Тует">
+      <div class="caption">
+        <h1>Культура народа хмонг</h1>
+        <p>Глинобитные дома и древний высокогорный чай Шан Тует</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="changeSlide(-1)">← Назад</button>
+    <button onclick="changeSlide(1)">Вперёд →</button>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+
+    function showSlide(index) {
+      slides[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      counter.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    function changeSlide(step) { showSlide(current + step); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+  </script>
+</body>
+</html>
